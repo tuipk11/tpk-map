@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <title>แผนที่ทริปทั้งปี</title>
-<meta name="claude:search" content="A Thai-language tool that turns typed-in trips or a Google Maps Timeline export into a vertical year-in-travel video: a car drives real roads on a map of Thailand while provinces light up, planes fly to other countries and kilometres add up. A person types in the provinces they visited or adds their file, then a name and an opening photo or clip, picks the year and trips, then makes an MP4 or a year-summary picture for stories. In Thai or English. Yellow page with a live phone-shaped preview. Also known as travel map animation, trip recap or year in review.">
+<meta name="claude:search" content="A Thai-language tool that turns typed-in trips or a Google Maps Timeline export into a vertical year-in-travel video: a car drives real roads on a map of Thailand while provinces light up, planes fly to other countries and kilometres add up. A person types in the provinces they visited or adds their file, then a name and an opening photo or clip, picks the year and trips, then makes an MP4. In Thai or English. Yellow page with a live phone-shaped preview. Also known as travel map animation, trip recap or year in review.">
 <script>
 /* ตัวนับผู้ใช้: ใส่รหัสเว็บจาก GoatCounter ระหว่างเครื่องหมายคำพูด เช่น 'mytrips' ถ้าเว้นว่างไว้จะไม่นับ */
 const STATS='tpk';
@@ -46,7 +46,7 @@ input[type=text],select{font:16px/1.3 Sarabun,"Noto Sans Thai",sans-serif;min-he
 .tabs{display:grid;grid-template-columns:1fr 1fr;border:2px solid #17181a;border-radius:14px;overflow:hidden}.tabs button{border:0;border-radius:0;background:#ffe48a;display:grid;padding:12px 8px}.tabs button[aria-pressed=true]{background:#17181a;color:#fff}.tabs small{font:400 14px/1.4 Sarabun,"Noto Sans Thai",sans-serif}.tabs button:focus-visible{outline-offset:-6px}
 #man,#add{display:grid;gap:14px}#add{background:#ffe48a;border-radius:14px;padding:16px}#ml{margin:10px 0;padding:0;list-style:none}#ml li{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #17181a}#ml span{flex:1}#ml small{display:block;font-size:14px}#ml button{padding:8px 12px;font-size:16px;min-height:44px}select:disabled{opacity:.5}
 #prog{height:14px;border-radius:7px;border:2px solid #17181a;background:#fff;overflow:hidden}#prog i{display:block;height:100%;width:0;background:#17181a}
-#inv{display:grid;gap:10px;background:#fff;border-radius:16px;padding:18px}#cout{display:grid;gap:12px;background:#fff;border-radius:16px;padding:18px}#cimg{display:block;width:min(100%,280px);margin:auto;border-radius:12px;border:1px solid #17181a}.tabs.three{grid-template-columns:repeat(3,1fr)}
+#inv{display:grid;gap:10px;background:#fff;border-radius:16px;padding:18px}
 #out{display:grid;gap:12px;background:#fff;border-radius:16px;padding:18px}#out video{width:min(100%,260px);margin:auto;border-radius:14px;background:#000;display:block}
 @media(min-width:760px){#top .in{grid-template-columns:minmax(0,1fr) minmax(260px,340px);grid-template-rows:auto 1fr}#phone{grid-column:2;grid-row:1/3;width:100%;align-self:start;position:sticky;top:20px}}
 </style>
@@ -76,11 +76,9 @@ input[type=text],select{font:16px/1.3 Sarabun,"Noto Sans Thai",sans-serif;min-he
     <div id="mine" hidden style="display:grid;gap:18px"><div class="two"><div class="f"><label for="year">ปี</label><select id="year"></select></div><div class="f"><label for="home">เริ่มจากจังหวัด</label><select id="home"></select></div>
       <div class="f"><label for="km">นับเมื่อไปไกลกว่า</label><select id="km"><option value="25">25 กม.</option><option value="40" selected>40 กม.</option><option value="80">80 กม.</option><option value="150">150 กม.</option></select></div></div></div>
     <p id="wm" hidden></p><button class="go" id="make">สร้างคลิปวิดีโอ</button>
-    <button id="mkc">ทำการ์ดสรุปปี (รูปภาพ)</button>
     <div id="busy" hidden><p id="bt" role="status"></p><div id="prog"><i></i></div><button id="stop" style="margin-top:10px">ยกเลิก</button></div>
     <div id="out" hidden><h3>คลิปเสร็จแล้ว</h3><video id="vid" controls playsinline></video><button class="go" id="save">บันทึกวิดีโอ</button><p id="sm" role="status"></p><a class="btn ln" id="ln1" hidden target="_blank" rel="noopener">เพิ่มเพื่อนใน LINE</a></div>
     <div id="inv" hidden><h3>ชวนเพื่อนมาทำบ้าง</h3><p id="cps" role="status">แปะลิงก์ในสตอรี่ เพื่อนกดแล้วมาทำของตัวเองได้เลย</p><button id="cp">คัดลอกลิงก์</button></div>
-    <div id="cout" hidden><h3>การ์ดสรุปปีของคุณ</h3><img id="cimg" alt="รูปการ์ดสรุปปี"><div class="tabs three" role="group" aria-label="สีการ์ด"><button id="ct_y" aria-pressed="true">เหลือง</button><button id="ct_d" aria-pressed="false">ดำ</button><button id="ct_w" aria-pressed="false">ขาว</button></div><button class="go" id="csave">บันทึกรูป</button><p id="cm" role="status">หรือแตะค้างที่รูปเพื่อบันทึก</p></div>
   </div>
 </div></section>
 
@@ -2019,7 +2017,7 @@ if (typeof module === "object" && typeof module.exports === "object") Object.ass
 </script><script>'use strict';
 /* Languages. Thai text is the key; add another language by adding a table here and to LANGS */
 const LANGS={th:null,en:{
-'แผนที่ทริปทั้งปี':'My year on the map','ทำการ์ดสรุปปี (รูปภาพ)':'Make a year card (picture)','ทำของคุณบ้างที่ {0}':'Make yours at {0}','ชวนเพื่อนมาทำบ้าง':'Invite your friends','แปะลิงก์ในสตอรี่ เพื่อนกดแล้วมาทำของตัวเองได้เลย':'Put the link in your story so friends can tap it and make their own.','คัดลอกลิงก์':'Copy link','คัดลอกแล้ว ใน IG กดสติกเกอร์ เลือก "ลิงก์" แล้ววาง':'Copied. In Instagram, tap the sticker icon, choose "Link" and paste.','การ์ดสรุปปีของคุณ':'Your year card','สีการ์ด':'Card colour','เหลือง':'Yellow','ดำ':'Black','ขาว':'White','บันทึกรูป':'Save picture','หรือแตะค้างที่รูปเพื่อบันทึก':'Or press and hold the picture to save it','ไปบ่อยสุด':'Most visited','{0} ครั้ง':'{0}×','ไกลสุด':'Farthest','ห่าง {0} กม. จาก{1}':'{0} km from {1}','เดือนที่ไปบ่อยสุด':'Busiest month','{0} ทริป|n':'{0} trips','จังหวัด|n':'provinces','ระยะทางรวม':'That is','{0} รอบโลก':'{0} times around the Earth','{0}% ของรอบโลก':'{0}% of the way round the Earth','เส้นรอบวงโลก 40,075 กม.':'The Earth is 40,075 km around','บันทึกรูปไม่สำเร็จ ลองแตะค้างที่รูปแทน':'Not saved. Try pressing and holding the picture.','รูปการ์ดสรุปปี':'Year card picture','กรอกจังหวัดหรือประเทศที่ไปเอง หรือใช้ไฟล์จาก Google Maps แล้วได้คลิปแนวตั้งที่รถวิ่งตามถนน พร้อมกิโลเมตรสะสม':'Type in the provinces and countries you visited, or use your Google Maps file. You get a vertical video of your trips on the road, with the kilometres adding up.',
+'แผนที่ทริปทั้งปี':'My year on the map','ทำของคุณบ้างที่ {0}':'Make yours at {0}','ชวนเพื่อนมาทำบ้าง':'Invite your friends','แปะลิงก์ในสตอรี่ เพื่อนกดแล้วมาทำของตัวเองได้เลย':'Put the link in your story so friends can tap it and make their own.','คัดลอกลิงก์':'Copy link','คัดลอกแล้ว ใน IG กดสติกเกอร์ เลือก "ลิงก์" แล้ววาง':'Copied. In Instagram, tap the sticker icon, choose "Link" and paste.','กรอกจังหวัดหรือประเทศที่ไปเอง หรือใช้ไฟล์จาก Google Maps แล้วได้คลิปแนวตั้งที่รถวิ่งตามถนน พร้อมกิโลเมตรสะสม':'Type in the provinces and countries you visited, or use your Google Maps file. You get a vertical video of your trips on the road, with the kilometres adding up.',
 'หยุด':'Pause','เล่น':'Play','เล่นเต็มจอ':'Full screen','ตัวอย่างสมมติ เพิ่มทริปแล้วจะเป็นของคุณ':'Made-up sample. Add a trip and it becomes yours.','กรอกเอง':'Type it in','ไม่ต้องมีไฟล์':'No file needed','ใช้ไฟล์ Google Maps':'Google Maps file','เส้นทางที่ไปจริง':'Your real routes',
 'เริ่มจากจังหวัด':'Starting from','เพิ่มทริป':'Add a trip','ในไทย':'In Thailand','ต่างประเทศ':'Abroad','ไปจังหวัด':'Province','ไปประเทศ/ดินแดน':'Country or territory','อำเภอ (ไม่เลือกก็ได้)':'District (optional)','เมือง (ไม่เลือกก็ได้)':'City (optional)','แวะที่อื่นต่อในทริปนี้':'Add another stop to this trip','เดินทางโดย':'Travel by',
 'รถยนต์':'Car','รถกระบะ':'Pickup','รถตู้':'Van','รถบัส':'Bus','รถไฟ':'Train','มอเตอร์ไซค์':'Motorbike','จักรยาน':'Bicycle','เครื่องบิน':'Plane','เครื่องบินไปกลับ':'Plane, both ways','ไปกี่รอบ':'How many times','{0} รอบ':'{0}×','ถ้าเลือกอำเภอที่เป็นเกาะ ช่วงข้ามทะเลจะเปลี่ยนเป็นเรือให้เอง':'If the district is an island, the sea crossing switches to a boat.','ลาว กัมพูชา มาเลเซีย และเมียนมา เลือกไปทางรถได้ ที่อื่นจะเป็นเครื่องบินให้เอง':'You can go overland to Laos, Cambodia, Malaysia and Myanmar. Everywhere else is by plane.',
@@ -2323,23 +2321,6 @@ function makeScene(data,{title,name,len=45,photo=null,skip=new Set,hide=new Set}
   const dl=[...AV].map(([k,v])=>({k,s:NA(v.p,v.a),w:pr((DIST.find(d=>d.p===v.p&&d.a===v.a)||{c:WORLD.get(v.p)?.cities.find(c=>c[0]===v.a)?.slice(1,3)||C[v.p]}).c)})),LD=place(base,dl,27,bx);
   const TH=[100.9,13.5];
   const sc={dur:I+DUR,trips:TR.length,provinces:[...vis.keys()].filter(n=>PROV.has(n)).length,abroad:[...vis.keys()].filter(n=>WORLD.has(n)).length,km:Math.round(km),draw,intro:I,clip:photo?.video?photo:null};
-  // totals and a still map for the year card
-  {const n=new Map,m=Array(12).fill(0);TR.forEach((t,i)=>{for(const p of new Set(t.st.map(s=>s[0])))if(p!==HOME)n.set(p,(n.get(p)||0)+1);if(src[i].a)m[new Date(src[i].a+7*HR).getUTCMonth()]++});
-   const top=[...n].sort((a,b)=>b[1]-a[1]),far=[...n.keys()].map(p=>[p,hav(C[p],C[HOME])]).sort((a,b)=>b[1]-a[1])[0],mm=Math.max(...m);
-   sc.stats={home:HOME,trips:N,provinces:sc.provinces,abroad:sc.abroad,km:sc.km,top,far,month:mm?[m.indexOf(mm),mm]:null}}
-  sc.still=(x,bx,by,bw,bh)=>{
-    let a=1e9,b=-1e9,e=1e9,f=-1e9;for(const k of TR)for(let i=0;i<k.n;i++){a=Math.min(a,k.x[i]);b=Math.max(b,k.x[i]);e=Math.min(e,k.y[i]);f=Math.max(f,k.y[i])}
-    const s=Math.min(560,(bw-190)/((b-a)||1e-6),(bh-180)/((f-e)||1e-6)),ox=bx+bw/2-(a+b)/2*s,oy=by+bh/2-(e+f)/2*s-8,out=clamp((60-s)/45,0,1),W3=()=>{x.save();x.transform(s,0,0,s,ox,oy)};
-    x.fillStyle='#0e253d';x.fillRect(bx,by,bw,bh);W3();x.fillStyle=`rgb(${31+out*22},${43+out*28},${51+out*24})`;x.fill(worldPath);x.fill(nearPath);if(out){x.strokeStyle=`rgba(255,255,255,${.16*out})`;x.lineWidth=1.2/s;x.stroke(worldPath);x.stroke(nearPath)}
-    x.fillStyle='#2b4a45';x.fill(thaiPath);if(s>30){x.strokeStyle='rgba(255,255,255,.13)';x.lineWidth=1.4/s;x.stroke(thaiPath)}
-    for(const n of vis.keys()){x.fillStyle=n===HOME?'#8a7a3c':'#4b8a68';x.fill(PL(n).path);x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=2/s;x.stroke(PL(n).path)}x.restore();
-    const sp=4.2*Math.max(.3,Math.min(1,s/480)**.6)*Math.min(1,28/Math.max(1,N)+.35);x.lineJoin=x.lineCap='round';
-    for(const k of TR){x.beginPath();for(let i=0;i<k.n;i++){const X=k.x[i]*s+ox+k.nx[i]*k.o[i]*sp,Y=k.y[i]*s+oy+k.ny[i]*k.o[i]*sp;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.strokeStyle=k.col;x.lineWidth=Math.max(2.2,sp*.8);x.stroke()}
-    const cnt=new Map(sc.stats.top),ord=[HOME,...cnt.keys()].slice(0,16),P=n=>[W2[n][0]*s+ox,W2[n][1]*s+oy],used=[];
-    for(const n of vis.keys()){const [X,Y]=P(n);x.beginPath();x.arc(X,Y,8,0,7);x.fillStyle='#fff';x.fill();x.strokeStyle='#1a1f2e';x.lineWidth=3;x.stroke()}
-    for(const n of ord){const [X,Y]=P(n),nm=NM(n),z=n===HOME?32:28,w=tw(nm,z)+30,h=z*1.55;
-      for(const [dx,dy] of [[0,h/2+16],[0,-h/2-16],[w/2+16,0],[-w/2-16,0],[w/2+8,h/2+10],[-w/2-8,h/2+10],[w/2+8,-h/2-10],[-w/2-8,-h/2-10]]){const q=[X+dx-w/2,Y+dy-h/2,w,h];if(q[0]<bx+10||q[1]<by+10||q[0]+w>bx+bw-10||q[1]+h>by+bh-10||used.some(u=>q[0]<u[0]+u[2]&&q[0]+w>u[0]&&q[1]<u[1]+u[3]&&q[1]+h>u[1]))continue;
-        used.push(q);pill(x,nm,X+dx,Y+dy,z,w,h,n===HOME?'#ffcd3c':'rgba(18,24,38,.9)',n===HOME?'#141414':'#fff');break}}};
   let layer=null,lk='',ln=0;
   function kmAt(t){let v=0;for(const k of TR){if(t<k.s)break;v=k.k0+(k.k1-k.k0)*te(Math.min(1,(t-k.s)/k.d))}return Math.round(v)}
   function draw(cv,time){
@@ -2473,36 +2454,8 @@ async function exportVideo(scene,onProg,stop){
   await new Promise(r=>{const f=()=>{const t=(performance.now()-s)/1e3;if(t>=scene.dur||stop())return r();followClip(scene,t,true);scene.draw(cv,t);onProg(t/scene.dur);requestAnimationFrame(f)};f()});
   rec.stop();await end;return stop()?null:new Blob(ch,{type:type.split(';')[0]})}
 </script><script>'use strict';
-/* ---------- year card: one 1080x1920 picture for stories, from the same trips as the video ---------- */
-const CARD={y:{bg:'#ffcf33',ink:'#17181a',hot:'#d92d20',bar:'#17181a'},d:{bg:'#17181a',ink:'#f6f3ea',hot:'#ffcf33',bar:'#ffcf33'},w:{bg:'#ffffff',ink:'#17181a',hot:'#0a5cff',bar:'#0a5cff'}};
-function drawCard(cv,scene,{title,name,photo,theme,line,site}){
-  cv.width=W;cv.height=H;const x=cv.getContext('2d'),c=CARD[theme],S=scene.stats,L=64,R=W-64;
-  const put=(s,X,Y,z,f=c.ink,al='left',max=1e4)=>{const w=tw(s,z);if(w>max)z*=max/w;x.font='600 '+z+'px '+FONT;x.textAlign=al;x.textBaseline='alphabetic';x.fillStyle=f;x.fillText(s,X,Y);return tw(s,z)};
-  x.fillStyle=c.bg;x.fillRect(0,0,W,H);
-  // heading, with the opening picture if there is one
-  const ph=photo?230:0;
-  if(photo){const r=108,X=R-r,Y=262,k=Math.max(2*r/(photo.w*.36),2*r/(photo.h*.27)),s=Math.max(k,2*r/photo.w,2*r/photo.h),ax=clamp(X-photo.fx*photo.w*s,X+r-photo.w*s,X-r),ay=clamp(Y-photo.fy*photo.h*s,Y+r-photo.h*s,Y-r);
-    x.save();x.beginPath();x.arc(X,Y,r,0,7);x.clip();x.drawImage(photo.img,ax,ay,photo.w*s,photo.h*s);x.restore();x.beginPath();x.arc(X,Y,r,0,7);x.lineWidth=9;x.strokeStyle=c.ink;x.stroke()}
-  put(title,L,name?242:282,72,c.ink,'left',R-L-ph);
-  if(name){const w=tw(name,46)+48;box(x,L,276,w,76,38,c.ink);put(name,L+24,331,46,c.bg)}
-  // the big number and three totals
-  const km=S.km.toLocaleString('en-US'),kw=put(km,L-6,566,206,c.ink,'left',R-L-170);put(_('กม.'),L+kw+14,566,72);
-  const t=[[S.trips,_('ทริป')],[S.provinces,_('จังหวัด|n')],...(S.abroad?[[S.abroad,_('ต่างแดน')]]:[])];let X=L;for(const [n,s] of t){const w=put(String(n),X,668,76,c.hot);X+=w+14;X+=put(s,X,668,44)+50}
-  // map
-  const mt=714,mh=610;x.save();box(x,L,mt,R-L,mh,44);x.clip();scene.still(x,L,mt,R-L,mh);x.restore();
-  // most visited, farthest, and one more fact
-  const y0=1398,mid=594,top=S.top.slice(0,4),mx=top[0]?.[1]||1;put(_('ไปบ่อยสุด'),L,y0,42,c.hot);
-  top.forEach(([n,k],i)=>{const y=y0+66+i*72;put(NM(n),L,y,38,c.ink,'left',mid-L-150);put(_('{0} ครั้ง',k),mid-50,y,34,c.ink,'right');box(x,L,y+14,Math.max(16,(mid-50-L)*k/mx),12,6,c.bar)});
-  const fact=(h,a,b,y)=>{put(h,mid,y,42,c.hot);put(a,mid,y+64,52,c.ink,'left',R-mid);put(b,mid,y+112,34,c.ink,'left',R-mid)};
-  if(S.far)fact(_('ไกลสุด'),NM(S.far[0]),_('ห่าง {0} กม. จาก{1}',Math.round(S.far[1]).toLocaleString('en-US'),NM(S.home)),y0);
-  if(S.month)fact(_('เดือนที่ไปบ่อยสุด'),monthName(S.month[0]),_('{0} ทริป|n',S.month[1]),y0+186);
-  else{const g=S.km/40075;fact(_('ระยะทางรวม'),g>=1?_('{0} รอบโลก',g.toFixed(1)):_('{0}% ของรอบโลก',Math.max(1,Math.round(g*100))),_('เส้นรอบวงโลก 40,075 กม.'),y0+186)}
-  if(site)put(_('ทำของคุณบ้างที่ {0}',site),W/2,1770,42,c.ink,'center',R-L);if(line)put(_('ผู้ทำเว็บ LINE {0}',line),W/2,site?1820:1772,site?30:32,c.ink,'center',R-L);
-  return cv}
-const monthName=m=>new Date(Date.UTC(2026,m,15)).toLocaleDateString(lang==='th'?'th-TH':'en-GB',{month:'long',timeZone:'UTC'});
-</script><script>'use strict';
 { /* ---------- 7 page ---------- */
-const DEMO=demoTrips();let card=null,tone='y',cardNo=0;let data=DEMO,fdata=null,mode='m',list=[],draft=[],file=null,photo=null,scene=null,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,t=0,last=0,blob=null,busy=false,cancel=false,skip=new Set,hide=new Set,dl=null,full=false;
+const DEMO=demoTrips();let data=DEMO,fdata=null,mode='m',list=[],draft=[],file=null,photo=null,scene=null,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,t=0,last=0,blob=null,busy=false,cancel=false,skip=new Set,hide=new Set,dl=null,full=false;
 const inClaude=!!self.claude?.use,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),show=(i,v)=>$(i).hidden=!v;
 if(inClaude)self.claude.use('downloads').then(d=>{dl=d;if(d&&blob){show('save',true);say('sm','ยังไม่มีเสียง ใส่เพลงตอนโพสต์ได้เลย')}}).catch(()=>{});
 /* visitor counter: page views, where they came from (?from=line) and three totals. Never file contents, names or places */
@@ -2515,14 +2468,14 @@ if(/^[a-z0-9-]+$/i.test(STATS)&&!inClaude&&/^https?:$/.test(location.protocol)){
 const stock=()=>Object.keys(LANGS).some(l=>{const s=l==='th'?'ปี {0} ไปไหนมาบ้าง?':LANGS[l]['ปี {0} ไปไหนมาบ้าง?'],[a,b]=s.split('{0}'),v=$('title').value;return v.startsWith(a)&&v.endsWith(b)&&/^\d{4}$/.test(v.slice(a.length,v.length-b.length))});
 const fail=e=>{$('err').textContent=e instanceof UserError?e.message:_('เกิดข้อผิดพลาด: {0}',e?.message||e);show('err',true)};
 function rebuild(reset=true){scene=makeScene(data,{title:$('title').value.trim()||' ',name:$('name').value.trim(),len:+$('len').value,photo,skip:mode==='f'?skip:undefined,hide:mode==='f'?hide:undefined});
-  $('make').disabled=!scene||busy;if(reset){blob=null;show('out',false);show('cout',false);cardNo++}$('mkc').disabled=!scene||busy;if(scene){if(reset||t>scene.dur)t=0;if(!playing){t=scene.dur-.2;scene.draw($('view'),t)}}show('note',data===DEMO);if(mode==='f'&&fdata)nums()}
+  $('make').disabled=!scene||busy;if(reset){blob=null;show('out',false);}if(scene){if(reset||t>scene.dur)t=0;if(!playing){t=scene.dur-.2;scene.draw($('view'),t)}}show('note',data===DEMO);if(mode==='f'&&fdata)nums()}
 function loop(n){const d=Math.min(.1,(n-last)/1e3);last=n;if(scene&&playing&&!busy&&!full){t+=d;if(t>=scene.dur)t=0;followClip(scene,t,true);scene.draw($('view'),t)}else if(scene&&!busy&&!full)followClip(scene,t,false);requestAnimationFrame(loop)}
 const setPlay=v=>{playing=v;say('play',v?'หยุด':'เล่น')};
 $('play').onclick=()=>setPlay(!playing);
 let tm;for(const i of ['name','title'])$(i).addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>rebuild(),250)});
 $('len').addEventListener('change',()=>rebuild());
 /* timeline file */
-async function analyse(){show('err',false);show('busy',true);show('stop',false);say('bt','กำลังหาทริปและเทียบกับถนน');$('make').disabled=$('mkc').disabled=true;busy=true;await new Promise(r=>setTimeout(r,30));
+async function analyse(){show('err',false);show('busy',true);show('stop',false);say('bt','กำลังหาทริปและเทียบกับถนน');$('make').disabled=true;busy=true;await new Promise(r=>setTimeout(r,30));
   try{const y=+$('year').value;fdata=data=await makeTrips(file,{year:y,home:$('home').value||null,minKm:+$('km').value},p=>$('prog').firstChild.style.width=p*100+'%');
     $('home').value=data.home;skip=new Set;hide=new Set;if(stock())$('title').value=_('ปี {0} ไปไหนมาบ้าง?',y);show('sum',true);lists()}
   catch(e){fail(e)}finally{busy=false;show('busy',false);show('stop',true);$('prog').firstChild.style.width='0'}
@@ -2596,11 +2549,11 @@ $('pc').onclick=e=>{if(busy)return;const r=e.target.getBoundingClientRect(),[a,b
 $('nop').onclick=()=>{if(busy)return;drop();for(const i of ['pc','nop','pt','clip'])show(i,false);say('pl','เลือกรูปหรือคลิป');rebuild()};
 /* make and save */
 const ready=()=>{if(busy)return;if(mode==='m'&&(pick()||draft.length)&&!commit())return;if(data===DEMO)return void fail(new UserError(mode==='m'?_('เพิ่มทริปอย่างน้อย 1 ทริปก่อน'):_('เลือกไฟล์ไทม์ไลน์ก่อน หรือเปลี่ยนไปใช้แบบกรอกเอง')));if(!scene)return;return true};
-$('make').onclick=async()=>{if(!ready())return;show('err',false);show('out',false);busy=true;cancel=false;$('make').disabled=$('mkc').disabled=true;show('busy',true);say('bt','กำลังสร้างคลิป {0}% อย่าปิดหน้าจอหรือสลับแอป',0);
+$('make').onclick=async()=>{if(!ready())return;show('err',false);show('out',false);busy=true;cancel=false;$('make').disabled=true;show('busy',true);say('bt','กำลังสร้างคลิป {0}% อย่าปิดหน้าจอหรือสลับแอป',0);
   let lock=null;try{lock=await navigator.wakeLock?.request('screen')}catch{}
   try{blob=await exportVideo(scene,p=>{$('prog').firstChild.style.width=(p*100).toFixed(1)+'%';say('bt','กำลังสร้างคลิป {0}% อย่าปิดหน้าจอหรือสลับแอป',Math.round(p*100))},()=>cancel);
     if(blob){hit('video-made','สร้างคลิปสำเร็จ');if($('vid').src)URL.revokeObjectURL($('vid').src);$('vid').src=URL.createObjectURL(blob);show('out',true);const can=!inClaude||dl;show('save',can);say('sm',can?'ยังไม่มีเสียง ใส่เพลงตอนโพสต์ได้เลย':'ลิงก์นี้บันทึกไฟล์ไม่ได้ ให้กด "เล่นเต็มจอ" แล้วอัดหน้าจอแทน');$('out').scrollIntoView({block:'nearest'})}}
-  catch(e){fail(e)}finally{busy=false;show('busy',false);$('make').disabled=$('mkc').disabled=!scene;$('prog').firstChild.style.width='0';lock?.release?.()}};
+  catch(e){fail(e)}finally{busy=false;show('busy',false);$('make').disabled=!scene;$('prog').firstChild.style.width='0';lock?.release?.()}};
 $('stop').onclick=()=>cancel=true;
 const fname=()=>'trip-map-'+(mode==='f'?$('year').value:($('title').value.match(/\d{4}/)||['trips'])[0]);
 async function saveFile(b,name,ok,bad){try{if(inClaude){await dl.save({filename:name,data:b});ok()}
@@ -2609,14 +2562,6 @@ async function saveFile(b,name,ok,bad){try{if(inClaude){await dl.save({filename:
   catch(e){if(e?.name!=='AbortError')bad()}}
 $('save').onclick=()=>{hit('video-saved','กดบันทึกวิดีโอ');saveFile(blob,fname()+(blob.type.includes('webm')?'.webm':'.mp4'),()=>say('sm','บันทึกแล้ว'),()=>say('sm','บันทึกไม่สำเร็จ ลองอีกครั้ง หรือกด "เล่นเต็มจอ" แล้วอัดหน้าจอ'))};
 $('cp').onclick=async()=>{const u=location.origin+location.pathname+'?from=story'+(lang==='th'?'':'&lang='+lang);try{await navigator.clipboard.writeText(u);say('cps','คัดลอกแล้ว ใน IG กดสติกเกอร์ เลือก "ลิงก์" แล้ววาง')}catch{$('cps').textContent=u}hit('link-copied','คัดลอกลิงก์ชวนเพื่อน')};
-/* year card */
-
-async function makeCard(){const no=++cardNo;if(photo?.video)await seekClip(photo,0);
-  const cv=drawCard(document.createElement('canvas'),scene,{title:$('title').value.trim(),name:$('name').value.trim(),photo,theme:tone,line:LINE,site:SITE});const b=await new Promise(r=>cv.toBlob(r,'image/png'));if(no!==cardNo)return;card=b;
-  if($('cimg').src)URL.revokeObjectURL($('cimg').src);$('cimg').src=URL.createObjectURL(card);say('cm','หรือแตะค้างที่รูปเพื่อบันทึก');show('csave',!inClaude||dl);show('cout',true)}
-$('mkc').onclick=async()=>{if(!ready())return;show('err',false);try{await document.fonts?.load('600 60px Kanit','กA1')}catch{}await makeCard();hit('card-made','ทำการ์ดสรุปปี');$('cout').scrollIntoView({block:'nearest'})};
-for(const k of ['y','d','w'])$('ct_'+k).onclick=()=>{tone=k;for(const q of ['y','d','w'])$('ct_'+q).setAttribute('aria-pressed',q===k);makeCard()};
-$('csave').onclick=()=>{hit('card-saved','บันทึกการ์ด');saveFile(card,fname()+'-card.png',()=>say('cm','บันทึกแล้ว'),()=>say('cm','บันทึกรูปไม่สำเร็จ ลองแตะค้างที่รูปแทน'))};
 /* full screen, for screen recording */
 $('full').onclick=async()=>{if(!scene||busy)return;full=true;show('fs-play',true);const box=$('fs-play'),p=$('fp');try{await box.requestFullscreen?.()}catch{}
   if(scene.clip)await seekClip(scene.clip,0);scene.draw($('fc'),0);const w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=5;i&&full;i--){p.textContent=_('เริ่มอัดหน้าจอตอนนี้ เล่นใน {0} แตะจอเพื่อออก',i);await w(1000)}p.textContent='';
